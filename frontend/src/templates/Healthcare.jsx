@@ -15,7 +15,8 @@ import {
   UserCheck,
   X,
 } from 'lucide-react'
-import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials, TplHeroMedia } from './parts.jsx'
+import { useTemplateCustomizer } from './customizerContext.jsx'
 
 const departments = [
   {
@@ -102,6 +103,8 @@ const doctors = [
 ]
 
 export default function Healthcare() {
+  const customizer = useTemplateCustomizer()
+  const isEditing = customizer?.isEditMode
   const [selectedDept, setSelectedDept] = useState('cardio')
   const [bookingOpen, setBookingOpen] = useState(false)
   const [booked, setBooked] = useState(false)
@@ -145,19 +148,39 @@ export default function Healthcare() {
 
       {/* Hero Section with Modern Clinic Photography */}
       <section className="hc-hero t-hero-photo t-hero-photo--airy">
-        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/healthcare.jpg')" }} aria-hidden="true" />
+        <TplHeroMedia defaultImage="/tpl-bg/healthcare.jpg" />
         <div className="t-hero-scrim" aria-hidden="true" />
         <div className="t-aurora" aria-hidden="true" />
 
         <div className="t-wrap hc-hero__grid">
           <div className="hc-hero__copy">
-            <span className="t-eyebrow">Excellence in Compassionate Care</span>
-            <h1 className="t-h1">
-              World-class healthcare for you and <em>your family</em>.
+            <span className="t-eyebrow">
+              {customizer?.customData?.heroEyebrow || 'Excellence in Compassionate Care'}
+            </span>
+            <h1
+              className={`t-h1 ${isEditing ? 't-editable' : ''}`}
+              contentEditable={isEditing}
+              suppressContentEditableWarning
+              onBlur={(e) =>
+                customizer?.updateField &&
+                customizer.updateField('heroTitle', e.currentTarget.innerText.trim())
+              }
+            >
+              {customizer?.customData?.heroTitle || (
+                <>World-class healthcare for you and <em>your family</em>.</>
+              )}
             </h1>
-            <p className="t-lead">
-              Consult India&apos;s top medical specialists with same-day appointments, state-of-the-art diagnostic labs, and
-              24/7 dedicated trauma care.
+            <p
+              className={`t-lead ${isEditing ? 't-editable' : ''}`}
+              contentEditable={isEditing}
+              suppressContentEditableWarning
+              onBlur={(e) =>
+                customizer?.updateField &&
+                customizer.updateField('heroLead', e.currentTarget.innerText.trim())
+              }
+            >
+              {customizer?.customData?.heroLead ||
+                'Consult India\'s top medical specialists with same-day appointments, state-of-the-art diagnostic labs, and 24/7 dedicated trauma care.'}
             </p>
 
             <div className="hc-quick-actions">

@@ -15,7 +15,8 @@ import {
   X,
   Zap,
 } from 'lucide-react'
-import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials, TplHeroMedia } from './parts.jsx'
+import { useTemplateCustomizer } from './customizerContext.jsx'
 
 const programCategories = ['All', 'Strength', 'Yoga', 'CrossFit', 'Cardio', 'Personal Training']
 
@@ -178,6 +179,8 @@ const stats = [
 ]
 
 export default function Fitness() {
+  const customizer = useTemplateCustomizer()
+  const isEditing = customizer?.isEditMode
   const [activeCategory, setActiveCategory] = useState('All')
   const [annualBilling, setAnnualBilling] = useState(true)
   const [selectedPlan, setSelectedPlan] = useState('Pro')
@@ -235,19 +238,39 @@ export default function Fitness() {
 
       {/* Hero Section with High-Energy Gym Photography */}
       <section className="ft-hero t-hero-photo">
-        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/fitness.jpg')" }} aria-hidden="true" />
+        <TplHeroMedia defaultImage="/tpl-bg/fitness.jpg" />
         <div className="t-hero-scrim" aria-hidden="true" />
         <div className="t-aurora" aria-hidden="true" />
 
         <div className="t-wrap ft-hero__grid">
           <div className="ft-hero__copy">
-            <span className="t-eyebrow">Strength · Mindful Yoga · High-Output Wellness</span>
-            <h1 className="t-h1">
-              Train stronger, breathe deeper, and <em>transform every day</em>.
+            <span className="t-eyebrow">
+              {customizer?.customData?.heroEyebrow || 'Strength · Mindful Yoga · High-Output Wellness'}
+            </span>
+            <h1
+              className={`t-h1 ${isEditing ? 't-editable' : ''}`}
+              contentEditable={isEditing}
+              suppressContentEditableWarning
+              onBlur={(e) =>
+                customizer?.updateField &&
+                customizer.updateField('heroTitle', e.currentTarget.innerText.trim())
+              }
+            >
+              {customizer?.customData?.heroTitle || (
+                <>Train stronger, breathe deeper, and <em>transform every day</em>.</>
+              )}
             </h1>
-            <p className="t-lead">
-              India&apos;s next-generation fitness ecosystem combining Olympic-grade strength studios, authentic Ashtanga
-              yoga shalas, and data-backed personal coaching under one roof.
+            <p
+              className={`t-lead ${isEditing ? 't-editable' : ''}`}
+              contentEditable={isEditing}
+              suppressContentEditableWarning
+              onBlur={(e) =>
+                customizer?.updateField &&
+                customizer.updateField('heroLead', e.currentTarget.innerText.trim())
+              }
+            >
+              {customizer?.customData?.heroLead ||
+                'India\'s next-generation fitness ecosystem combining Olympic-grade strength studios, authentic Ashtanga yoga shalas, and data-backed personal coaching under one roof.'}
             </p>
 
             <div className="ft-hero__actions">

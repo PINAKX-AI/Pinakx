@@ -19,7 +19,8 @@ import {
   Video,
   X,
 } from 'lucide-react'
-import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials, TplHeroMedia } from './parts.jsx'
+import { useTemplateCustomizer } from './customizerContext.jsx'
 
 const services = [
   {
@@ -180,6 +181,8 @@ const testimonials = [
 ]
 
 export default function SocialMedia() {
+  const customizer = useTemplateCustomizer()
+  const isEditing = customizer?.isEditMode
   const [filter, setFilter] = useState('All')
   const [liked, setLiked] = useState({ 1: true, 4: true })
   const [modalOpen, setModalOpen] = useState(false)
@@ -220,19 +223,39 @@ export default function SocialMedia() {
 
       {/* Cinematic Studio Background Hero + Live Analytics Glass HUD */}
       <section className="sm-hero t-hero-photo">
-        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/social.jpg')" }} aria-hidden="true" />
+        <TplHeroMedia defaultImage="/tpl-bg/social.jpg" />
         <div className="t-hero-scrim" aria-hidden="true" />
         <div className="t-aurora" aria-hidden="true" />
 
         <div className="t-wrap sm-hero__grid">
           <div className="sm-hero__copy">
-            <span className="t-eyebrow">Social Media · Creator Economy · Viral Growth</span>
-            <h1 className="t-h1">
-              Turn scrolls into <em>culture</em>, creators & revenue.
+            <span className="t-eyebrow">
+              {customizer?.customData?.heroEyebrow || 'Social Media · Creator Economy · Viral Growth'}
+            </span>
+            <h1
+              className={`t-h1 ${isEditing ? 't-editable' : ''}`}
+              contentEditable={isEditing}
+              suppressContentEditableWarning
+              onBlur={(e) =>
+                customizer?.updateField &&
+                customizer.updateField('heroTitle', e.currentTarget.innerText.trim())
+              }
+            >
+              {customizer?.customData?.heroTitle || (
+                <>Turn scrolls into <em>culture</em>, creators &amp; revenue.</>
+              )}
             </h1>
-            <p className="t-lead">
-              Full-stack social media marketing, viral Reels production, and 1,400+ Indian creator partnerships built for
-              fast-scaling D2C startups and digital-first brands.
+            <p
+              className={`t-lead ${isEditing ? 't-editable' : ''}`}
+              contentEditable={isEditing}
+              suppressContentEditableWarning
+              onBlur={(e) =>
+                customizer?.updateField &&
+                customizer.updateField('heroLead', e.currentTarget.innerText.trim())
+              }
+            >
+              {customizer?.customData?.heroLead ||
+                'Full-stack social media marketing, viral Reels production, and 1,400+ Indian creator partnerships built for fast-scaling D2C startups and digital-first brands.'}
             </p>
             <div className="sm-hero__actions">
               <button type="button" className="t-btn t-btn--p" onClick={() => openModal()}>

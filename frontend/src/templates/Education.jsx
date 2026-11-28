@@ -12,7 +12,8 @@ import {
   Search,
   X,
 } from 'lucide-react'
-import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials, TplHeroMedia } from './parts.jsx'
+import { useTemplateCustomizer } from './customizerContext.jsx'
 
 const programs = [
   {
@@ -78,6 +79,8 @@ const programs = [
 ]
 
 export default function Education() {
+  const customizer = useTemplateCustomizer()
+  const isEditing = customizer?.isEditMode
   const [filter, setFilter] = useState('All')
   const [inquiryOpen, setInquiryOpen] = useState(false)
   const [inquirySent, setInquirySent] = useState(false)
@@ -124,18 +127,38 @@ export default function Education() {
 
       {/* Hero with Sunlit Smart Campus Photography */}
       <section className="ed-hero t-hero-photo t-hero-photo--airy">
-        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/education.jpg')" }} aria-hidden="true" />
+        <TplHeroMedia defaultImage="/tpl-bg/education.jpg" />
         <div className="t-hero-scrim" aria-hidden="true" />
         <div className="t-aurora" aria-hidden="true" />
 
         <div className="t-wrap ed-hero__in">
-          <span className="t-eyebrow">Pioneering Knowledge &amp; Global Innovation</span>
-          <h1 className="t-h1">
-            Empowering future leaders, thinkers &amp; <em>innovators</em>.
+          <span className="t-eyebrow">
+            {customizer?.customData?.heroEyebrow || 'Pioneering Knowledge & Global Innovation'}
+          </span>
+          <h1
+            className={`t-h1 ${isEditing ? 't-editable' : ''}`}
+            contentEditable={isEditing}
+            suppressContentEditableWarning
+            onBlur={(e) =>
+              customizer?.updateField &&
+              customizer.updateField('heroTitle', e.currentTarget.innerText.trim())
+            }
+          >
+            {customizer?.customData?.heroTitle || (
+              <>Empowering future leaders, thinkers &amp; <em>innovators</em>.</>
+            )}
           </h1>
-          <p className="t-lead">
-            Experience world-class higher education with research-led curricula, high-tech campus infrastructure, and
-            unmatched global placement records.
+          <p
+            className={`t-lead ${isEditing ? 't-editable' : ''}`}
+            contentEditable={isEditing}
+            suppressContentEditableWarning
+            onBlur={(e) =>
+              customizer?.updateField &&
+              customizer.updateField('heroLead', e.currentTarget.innerText.trim())
+            }
+          >
+            {customizer?.customData?.heroLead ||
+              'Experience world-class higher education with research-led curricula, high-tech campus infrastructure, and unmatched global placement records.'}
           </p>
 
           <div className="ed-hero__actions">

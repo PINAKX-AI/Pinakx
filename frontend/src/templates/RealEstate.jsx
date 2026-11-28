@@ -13,7 +13,8 @@ import {
   Trees,
   X,
 } from 'lucide-react'
-import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials, TplHeroMedia } from './parts.jsx'
+import { useTemplateCustomizer } from './customizerContext.jsx'
 
 const properties = [
   {
@@ -92,6 +93,8 @@ const why = [
 ]
 
 export default function RealEstate() {
+  const customizer = useTemplateCustomizer()
+  const isEditing = customizer?.isEditMode
   const [filter, setFilter] = useState('All')
   const [modalOpen, setModalOpen] = useState(false)
   const [modalSuccess, setModalSuccess] = useState(false)
@@ -138,18 +141,38 @@ export default function RealEstate() {
 
       {/* Architectural Twilight Hero */}
       <section className="re-hero t-hero-photo">
-        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/realestate.jpg')" }} aria-hidden="true" />
+        <TplHeroMedia defaultImage="/tpl-bg/realestate.jpg" />
         <div className="t-hero-scrim" aria-hidden="true" />
         <div className="t-aurora" aria-hidden="true" />
 
         <div className="t-wrap re-hero__in">
-          <span className="t-eyebrow">Luxury Residences · Commercial Towers · Private Villas</span>
-          <h1 className="t-h1">
-            Architectural masterpieces crafted for <em>modern living</em>.
+          <span className="t-eyebrow">
+            {customizer?.customData?.heroEyebrow || 'Luxury Residences · Commercial Towers · Private Villas'}
+          </span>
+          <h1
+            className={`t-h1 ${isEditing ? 't-editable' : ''}`}
+            contentEditable={isEditing}
+            suppressContentEditableWarning
+            onBlur={(e) =>
+              customizer?.updateField &&
+              customizer.updateField('heroTitle', e.currentTarget.innerText.trim())
+            }
+          >
+            {customizer?.customData?.heroTitle || (
+              <>Architectural masterpieces crafted for <em>modern living</em>.</>
+            )}
           </h1>
-          <p className="t-lead">
-            Discover landmark luxury homes, Grade-A commercial tech parks, and private hill-country estates across
-            India&apos;s most coveted destinations.
+          <p
+            className={`t-lead ${isEditing ? 't-editable' : ''}`}
+            contentEditable={isEditing}
+            suppressContentEditableWarning
+            onBlur={(e) =>
+              customizer?.updateField &&
+              customizer.updateField('heroLead', e.currentTarget.innerText.trim())
+            }
+          >
+            {customizer?.customData?.heroLead ||
+              'Discover landmark luxury homes, Grade-A commercial tech parks, and private hill-country estates across India\'s most coveted destinations.'}
           </p>
 
           {/* Quick Property Search */}

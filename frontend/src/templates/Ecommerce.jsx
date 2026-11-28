@@ -20,7 +20,8 @@ import {
   Watch,
   X,
 } from 'lucide-react'
-import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials, TplHeroMedia } from './parts.jsx'
+import { useTemplateCustomizer } from './customizerContext.jsx'
 
 const products = [
   {
@@ -115,6 +116,8 @@ const cats = [
 const formatINR = (n) => `₹${n.toLocaleString('en-IN')}`
 
 export default function Ecommerce() {
+  const customizer = useTemplateCustomizer()
+  const isEditing = customizer?.isEditMode
   const [cart, setCart] = useState({ 1: 1 })
   const [wish, setWish] = useState({ 1: true })
   const [activeCat, setActiveCat] = useState('All')
@@ -200,19 +203,39 @@ export default function Ecommerce() {
 
       {/* Photographic Product Hero */}
       <section className="bz-hero t-hero-photo">
-        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/ecommerce.jpg')" }} aria-hidden="true" />
+        <TplHeroMedia defaultImage="/tpl-bg/ecommerce.jpg" />
         <div className="t-hero-scrim" aria-hidden="true" />
         <div className="t-aurora" aria-hidden="true" />
 
         <div className="t-wrap bz-hero__grid">
           <div className="bz-hero__copy">
-            <span className="t-eyebrow">Curated Indian D2C Flagship · 2026</span>
-            <h1 className="t-h1">
-              Precision essentials for <em>modern living</em>.
+            <span className="t-eyebrow">
+              {customizer?.customData?.heroEyebrow || 'Curated Indian D2C Flagship · 2026'}
+            </span>
+            <h1
+              className={`t-h1 ${isEditing ? 't-editable' : ''}`}
+              contentEditable={isEditing}
+              suppressContentEditableWarning
+              onBlur={(e) =>
+                customizer?.updateField &&
+                customizer.updateField('heroTitle', e.currentTarget.innerText.trim())
+              }
+            >
+              {customizer?.customData?.heroTitle || (
+                <>Precision essentials for <em>modern living</em>.</>
+              )}
             </h1>
-            <p className="t-lead">
-              Minimalist audio, titanium wearables, and sustainable everyday carry engineered in India with 24-hour
-              dispatch across 18,000+ pin codes.
+            <p
+              className={`t-lead ${isEditing ? 't-editable' : ''}`}
+              contentEditable={isEditing}
+              suppressContentEditableWarning
+              onBlur={(e) =>
+                customizer?.updateField &&
+                customizer.updateField('heroLead', e.currentTarget.innerText.trim())
+              }
+            >
+              {customizer?.customData?.heroLead ||
+                'Minimalist audio, titanium wearables, and sustainable everyday carry engineered in India with 24-hour dispatch across 18,000+ pin codes.'}
             </p>
             <div className="bz-hero__actions">
               <a href="#shop" className="t-btn t-btn--p">

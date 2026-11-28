@@ -17,7 +17,8 @@ import {
   Users,
   X,
 } from 'lucide-react'
-import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials, TplHeroMedia } from './parts.jsx'
+import { useTemplateCustomizer } from './customizerContext.jsx'
 
 const destinations = [
   {
@@ -132,6 +133,8 @@ const whyUs = [
 ]
 
 export default function Travel() {
+  const customizer = useTemplateCustomizer()
+  const isEditing = customizer?.isEditMode
   const [filter, setFilter] = useState('All')
   const [modalOpen, setModalOpen] = useState(false)
   const [modalSuccess, setModalSuccess] = useState(false)
@@ -182,18 +185,38 @@ export default function Travel() {
 
       {/* Hero Section with Scenic Himalayan Backdrop */}
       <section className="tv-hero t-hero-photo">
-        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/travel.jpg')" }} aria-hidden="true" />
+        <TplHeroMedia defaultImage="/tpl-bg/travel.jpg" />
         <div className="t-hero-scrim" aria-hidden="true" />
         <div className="t-aurora" aria-hidden="true" />
 
         <div className="t-wrap tv-hero__in">
-          <span className="t-eyebrow">Curated Indian Holidays · Flights, Stays &amp; Local Guides</span>
-          <h1 className="t-h1">
-            Discover the soul of India, crafted for <em>unforgettable journeys</em>.
+          <span className="t-eyebrow">
+            {customizer?.customData?.heroEyebrow || 'Curated Indian Holidays · Flights, Stays & Local Guides'}
+          </span>
+          <h1
+            className={`t-h1 ${isEditing ? 't-editable' : ''}`}
+            contentEditable={isEditing}
+            suppressContentEditableWarning
+            onBlur={(e) =>
+              customizer?.updateField &&
+              customizer.updateField('heroTitle', e.currentTarget.innerText.trim())
+            }
+          >
+            {customizer?.customData?.heroTitle || (
+              <>Discover the soul of India, crafted for <em>unforgettable journeys</em>.</>
+            )}
           </h1>
-          <p className="t-lead">
-            From snow-draped Himalayan passes in Manali and Ladakh to tranquil Kerala backwaters, royal Jaipur
-            palaces, and sacred Ganga evenings in Rishikesh—travel seamlessly with local experts.
+          <p
+            className={`t-lead ${isEditing ? 't-editable' : ''}`}
+            contentEditable={isEditing}
+            suppressContentEditableWarning
+            onBlur={(e) =>
+              customizer?.updateField &&
+              customizer.updateField('heroLead', e.currentTarget.innerText.trim())
+            }
+          >
+            {customizer?.customData?.heroLead ||
+              'From snow-draped Himalayan passes in Manali and Ladakh to tranquil Kerala backwaters, royal Jaipur palaces, and sacred Ganga evenings in Rishikesh—travel seamlessly with local experts.'}
           </p>
 
           <div className="t-actions">

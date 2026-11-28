@@ -1,12 +1,30 @@
 import { useState } from 'react'
 import { Navigate, useParams, useSearchParams, useViewTransitionState } from 'react-router-dom'
 import { Link } from '../components/Link.jsx'
-import { ArrowLeft, ArrowRight, Check, Monitor, Moon, Smartphone, Sun, Tablet } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Eye,
+  Monitor,
+  Moon,
+  RotateCcw,
+  SlidersHorizontal,
+  Smartphone,
+  Sparkles,
+  Sun,
+  Tablet,
+} from 'lucide-react'
 import { TemplateView } from '../templates/index.jsx'
 import { TeaserCard } from '../components/Cards.jsx'
 import { Reveal } from '../components/ui.jsx'
 import { getPalette, getTemplate, palettes, templates } from '../data/templates.js'
 import { withSwapTransition } from '../transitions.js'
+import {
+  TemplateCustomizerProvider,
+  useTemplateCustomizer,
+} from '../templates/customizerContext.jsx'
+import TemplateCustomizerDrawer from '../components/TemplateCustomizerDrawer.jsx'
 
 const devices = [
   { id: 'desktop', label: 'Desktop', icon: Monitor, width: 1240 },
@@ -14,24 +32,28 @@ const devices = [
   { id: 'mobile', label: 'Mobile', icon: Smartphone, width: 390 },
 ]
 
-export default function TemplatePreview() {
-  const { id } = useParams()
-  const t = getTemplate(id)
+function TemplatePreviewInner({ template: t }) {
   const [params, setParams] = useSearchParams()
   const [device, setDevice] = useState('desktop')
-  const transitioning = useViewTransitionState(`/templates/${id}`)
+  const transitioning = useViewTransitionState(`/templates/${t.id}`)
+  const customizer = useTemplateCustomizer()
 
-  if (!t) return <Navigate to="/templates" replace />
+  const { isEditMode, setIsEditMode, setDrawerOpen, resetToDefaults, customData } = customizer
 
   const palette = getPalette(params.get('palette') || t.palette).id
   const rawMode = params.get('mode')
   const mode = rawMode === 'dark' || rawMode === 'light' ? rawMode : t.mode
+
   // Palette / mode changes cross-fade the whole preview instead of snapping (View Transitions, where supported).
   const update = (patch) =>
     withSwapTransition(() => setParams({ palette, mode, ...patch }, { replace: true, viewTransition: true }))
   const dev = devices.find((d) => d.id === device)
   const chosen = getPalette(palette)
-  const choose = `/contact?template=${t.id}&palette=${palette}&mode=${mode}`
+
+  const effectiveBrand = customData?.brand || t.name
+  const choose = `/contact?template=${t.id}&palette=${palette}&mode=${mode}${
+    customData?.brand ? `&brand=${encodeURIComponent(customData.brand)}` : ''
+  }`
 
   return (
     <>
@@ -42,12 +64,35 @@ export default function TemplatePreview() {
               <ArrowLeft size={16} />
             </Link>
             <div>
-              <strong>{t.name}</strong>
-              <small>{t.tagline}</small>
+              <strong>{effectiveBrand}</strong>
+              <small>{customData?.tagline || t.tagline}</small>
             </div>
           </div>
 
           <div className="pv-controls">
+            {/* View vs Personalize Mode Selector */}
+            <div className="seg pv-mode-seg" role="group" aria-label="Preview or Personalize Mode">
+              <button
+                type="button"
+                className={!isEditMode ? 'on' : ''}
+                onClick={() => setIsEditMode(false)}
+                title="Preview mode: browse template as visitors would"
+              >
+                <Eye size={15} /> Preview
+              </button>
+              <button
+                type="button"
+                className={isEditMode ? 'on' : ''}
+                onClick={() => {
+                  setIsEditMode(true)
+                  setDrawerOpen(true)
+                }}
+                title="Personalize mode: replace content & upload photos"
+              >
+                <Sparkles size={15} /> Personalize
+              </button>
+            </div>
+
             <div className="swatches" role="radiogroup" aria-label="Colour palette">
               {palettes.map((p) => (
                 <button
@@ -62,6 +107,7 @@ export default function TemplatePreview() {
                 />
               ))}
             </div>
+
             <div className="seg" role="group" aria-label="Appearance">
               <button
                 className={mode === 'light' ? 'on' : ''}
@@ -78,6 +124,7 @@ export default function TemplatePreview() {
                 <Moon size={16} />
               </button>
             </div>
+
             <div className="seg pv-devices" role="group" aria-label="Device">
               {devices.map((d) => (
                 <button
@@ -100,6 +147,64 @@ export default function TemplatePreview() {
       </div>
 
       <section className="pv-stage">
+        {/* Interactive Guide Banner */}
+        {isEditMode ? (
+          <div className="pv-personalize-banner">
+            <div className="pv-personalize-banner__left">
+              <span className="pv-personalize-banner__badge">
+                <Sparkles size={12} /> Personalization Mode
+              </span>
+              <span>
+                Click any headline or text to edit in-place, or hover photos to replace them with your own images.
+              </span>
+            </div>
+            <div className="pv-personalize-banner__actions">
+              <button
+                type="button"
+                className="btn btn--gold btn--sm"
+                onClick={() => setDrawerOpen(true)}
+              >
+                <SlidersHorizontal size={14} /> Edit Details & Photos
+              </button>
+              <button
+                type="button"
+                className="btn btn--outline btn--sm"
+                onClick={resetToDefaults}
+                title="Reset all placeholders and photos to template defaults"
+              >
+                <RotateCcw size={14} /> Reset
+              </button>
+              <button
+                type="button"
+                className="btn btn--outline btn--sm"
+                onClick={() => setIsEditMode(false)}
+              >
+                Done Editing
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="pv-personalize-banner" style={{ background: 'var(--surface-2)', borderColor: 'var(--line)' }}>
+            <div className="pv-personalize-banner__left">
+              <span>
+                💡 <strong>Make it yours:</strong> Replace placeholder text with your business details and upload your own photos.
+              </span>
+            </div>
+            <div className="pv-personalize-banner__actions">
+              <button
+                type="button"
+                className="btn btn--gold btn--sm"
+                onClick={() => {
+                  setIsEditMode(true)
+                  setDrawerOpen(true)
+                }}
+              >
+                <Sparkles size={14} /> Personalize Content &amp; Photos
+              </button>
+            </div>
+          </div>
+        )}
+
         <div
           className="pv-frame"
           style={{ '--w': `${dev.width}px`, viewTransitionName: transitioning ? 'tpl-shot' : undefined }}
@@ -109,16 +214,26 @@ export default function TemplatePreview() {
             <i />
             <i />
             <i />
-            <span>{t.name.toLowerCase()}-demo.com</span>
+            <span>{effectiveBrand.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-demo.com</span>
           </div>
           <div className="pv-scroll">
             <TemplateView id={t.id} palette={palette} mode={mode} />
           </div>
         </div>
         <p className="pv-hint">
-          Interactive preview — scroll, click and try the colours. Your final site uses your own content and photos.
+          Interactive preview — click texts to edit, upload your own images, try colours and responsive views.
         </p>
       </section>
+
+      {/* Slide-out Customizer Drawer */}
+      <TemplateCustomizerDrawer
+        template={t}
+        palette={palette}
+        mode={mode}
+        onPaletteChange={(p) => update({ palette: p })}
+        onModeChange={(m) => update({ mode: m })}
+        onApply={() => setIsEditMode(true)}
+      />
 
       <section className="section">
         <div className="container pv-info">
@@ -140,6 +255,10 @@ export default function TemplatePreview() {
               <div>
                 <dt>Template</dt>
                 <dd>{t.name}</dd>
+              </div>
+              <div>
+                <dt>Business Name</dt>
+                <dd style={{ fontWeight: 700 }}>{effectiveBrand}</dd>
               </div>
               <div>
                 <dt>Palette</dt>
@@ -178,5 +297,18 @@ export default function TemplatePreview() {
         </div>
       </section>
     </>
+  )
+}
+
+export default function TemplatePreview() {
+  const { id } = useParams()
+  const t = getTemplate(id)
+
+  if (!t) return <Navigate to="/templates" replace />
+
+  return (
+    <TemplateCustomizerProvider templateId={t.id}>
+      <TemplatePreviewInner template={t} />
+    </TemplateCustomizerProvider>
   )
 }
