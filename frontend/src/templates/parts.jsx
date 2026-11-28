@@ -1,7 +1,6 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import {
   ArrowRight,
-  Camera,
   CheckCircle2,
   ChevronDown,
   Clock,
@@ -13,7 +12,6 @@ import {
   Star,
   X,
 } from 'lucide-react'
-import { useTemplateCustomizer } from './customizerContext.jsx'
 
 function scrollToId(id, rootEl) {
   const clean = (id || 'top').replace(/^#/, '')
@@ -23,9 +21,6 @@ function scrollToId(id, rootEl) {
 }
 
 export function Mark({ name, small }) {
-  const customizer = useTemplateCustomizer()
-  const effectiveName = customizer?.customData?.brand || name
-
   return (
     <span className={`t-brand ${small ? 't-brand--sm' : ''}`}>
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
@@ -39,7 +34,7 @@ export function Mark({ name, small }) {
           strokeLinejoin="round"
         />
       </svg>
-      <b>{effectiveName}</b>
+      <b>{name}</b>
     </span>
   )
 }
@@ -47,9 +42,6 @@ export function Mark({ name, small }) {
 export function TplNav({ brand, links, cta, onCta, className = '', extra }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
-  const customizer = useTemplateCustomizer()
-  const effectiveBrand = customizer?.customData?.brand || brand
-  const effectiveCta = customizer?.customData?.heroCta || cta
 
   const normalized = links.map((l) =>
     typeof l === 'string'
@@ -69,7 +61,7 @@ export function TplNav({ brand, links, cta, onCta, className = '', extra }) {
             scrollToId('top', e.currentTarget)
           }}
         >
-          <Mark name={effectiveBrand} />
+          <Mark name={brand} />
         </a>
         <nav className={`t-nav__links ${open ? 'is-open' : ''}`}>
           {normalized.map((item, i) => (
@@ -90,7 +82,7 @@ export function TplNav({ brand, links, cta, onCta, className = '', extra }) {
         </nav>
         <div className="t-nav__right">
           {extra}
-          {effectiveCta && (
+          {cta && (
             <button
               type="button"
               className="t-btn t-btn--p t-btn--sm"
@@ -99,7 +91,7 @@ export function TplNav({ brand, links, cta, onCta, className = '', extra }) {
                 else scrollToId('contact', e.currentTarget)
               }}
             >
-              {effectiveCta}
+              {cta}
             </button>
           )}
           <button
@@ -143,47 +135,6 @@ export function TplLogoStrip({ label, items }) {
   )
 }
 
-export function TplHeroMedia({ defaultImage, className = '', children }) {
-  const customizer = useTemplateCustomizer()
-  const effectiveImage = customizer?.customData?.heroImage || defaultImage
-  const isEditing = customizer?.isEditMode
-  const fileRef = useRef(null)
-
-  const handleHeroFile = (e) => {
-    const file = e.target.files?.[0]
-    if (file && customizer?.uploadImage) {
-      customizer.uploadImage('heroImage', file)
-    }
-  }
-
-  return (
-    <div
-      className={`t-hero-media ${className}`}
-      style={{ backgroundImage: `url('${effectiveImage}')`, position: 'relative' }}
-      aria-hidden="true"
-    >
-      {isEditing && (
-        <label
-          className="t-hero-upload-badge"
-          onClick={(e) => e.stopPropagation()}
-          title="Click to replace hero background photo"
-        >
-          <Camera size={15} />
-          <span>Replace Hero Photo</span>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/*"
-            onChange={handleHeroFile}
-            style={{ display: 'none' }}
-          />
-        </label>
-      )}
-      {children}
-    </div>
-  )
-}
-
 export function TplAbout({
   id = 'about',
   eyebrow,
@@ -198,87 +149,30 @@ export function TplAbout({
   ctaLabel = 'Talk to Our Team',
   onCta,
 }) {
-  const customizer = useTemplateCustomizer()
-  const effectiveEyebrow = customizer?.customData?.aboutEyebrow || eyebrow
-  const effectiveTitle = customizer?.customData?.aboutTitle || title
-  const effectiveLead = customizer?.customData?.aboutLead || lead
-  const effectiveImage = customizer?.customData?.aboutImage || image
-  const effectiveBadge = customizer?.customData?.metric1Val || badgeTitle
-  const effectiveBadgeSub = customizer?.customData?.metric1Lbl || badgeSub
-  const effectiveMetrics = customizer?.customData?.metric1Val
-    ? [
-        [customizer.customData.metric1Val, customizer.customData.metric1Lbl || 'Metric 1'],
-        [customizer.customData.metric2Val || '4.9★', customizer.customData.metric2Lbl || 'Rating'],
-      ]
-    : metrics
-
-  const isEditing = customizer?.isEditMode
-  const aboutFileRef = useRef(null)
-
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0]
-    if (file && customizer?.uploadImage) {
-      customizer.uploadImage('aboutImage', file)
-    }
-  }
-
   return (
     <section className="t-sec" id={id}>
       <div className="t-wrap t-about">
         <div className="t-about__media">
-          <div className="t-about__photo-main" style={{ position: 'relative' }}>
-            <img src={effectiveImage} alt={effectiveBadge || effectiveEyebrow} loading="lazy" />
-            {isEditing && (
-              <label className="t-image-upload-badge" title="Click to replace this photo">
-                <Camera size={14} />
-                <span>Replace Photo</span>
-                <input
-                  ref={aboutFileRef}
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFileChange}
-                  style={{ display: 'none' }}
-                />
-              </label>
-            )}
+          <div className="t-about__photo-main">
+            <img src={image} alt={badgeTitle || eyebrow} loading="lazy" />
           </div>
           {secondaryImage && (
             <div className="t-about__photo-sub">
               <img src={secondaryImage} alt="" loading="lazy" />
             </div>
           )}
-          {effectiveBadge && (
+          {badgeTitle && (
             <div className="t-about__badge t-glass">
-              <strong>{effectiveBadge}</strong>
-              <small>{effectiveBadgeSub}</small>
+              <strong>{badgeTitle}</strong>
+              <small>{badgeSub}</small>
             </div>
           )}
         </div>
 
         <div className="t-about__copy">
-          {effectiveEyebrow && <span className="t-eyebrow">{effectiveEyebrow}</span>}
-          <h2
-            className={`t-h2 ${isEditing ? 't-editable' : ''}`}
-            contentEditable={isEditing}
-            suppressContentEditableWarning
-            onBlur={(e) =>
-              customizer?.updateField &&
-              customizer.updateField('aboutTitle', e.currentTarget.innerText.trim())
-            }
-          >
-            {effectiveTitle}
-          </h2>
-          <p
-            className={`t-lead ${isEditing ? 't-editable' : ''}`}
-            contentEditable={isEditing}
-            suppressContentEditableWarning
-            onBlur={(e) =>
-              customizer?.updateField &&
-              customizer.updateField('aboutLead', e.currentTarget.innerText.trim())
-            }
-          >
-            {effectiveLead}
-          </p>
+          {eyebrow && <span className="t-eyebrow">{eyebrow}</span>}
+          <h2 className="t-h2">{title}</h2>
+          <p className="t-lead">{lead}</p>
           {points?.length > 0 && (
             <ul className="t-about__points">
               {points.map((pt) => (
@@ -289,9 +183,9 @@ export function TplAbout({
               ))}
             </ul>
           )}
-          {effectiveMetrics?.length > 0 && (
+          {metrics?.length > 0 && (
             <div className="t-about__metrics">
-              {effectiveMetrics.map(([val, lbl]) => (
+              {metrics.map(([val, lbl]) => (
                 <div key={lbl}>
                   <strong>{val}</strong>
                   <small>{lbl}</small>
@@ -411,11 +305,6 @@ export function TplContact({
 }) {
   const [sent, setSent] = useState(false)
   const [name, setName] = useState('')
-  const customizer = useTemplateCustomizer()
-  const effectivePhone = customizer?.customData?.phone || phone
-  const effectiveEmail = customizer?.customData?.email || email
-  const effectiveAddress = customizer?.customData?.address || address
-  const effectiveHours = customizer?.customData?.hours || hours
 
   return (
     <section className="t-sec t-sec--alt" id={id}>
@@ -429,7 +318,7 @@ export function TplContact({
               </span>
               <div>
                 <small>Call / WhatsApp Desk</small>
-                <strong>{effectivePhone}</strong>
+                <strong>{phone}</strong>
               </div>
             </div>
             <div className="t-contact-tile">
@@ -438,7 +327,7 @@ export function TplContact({
               </span>
               <div>
                 <small>Official Email</small>
-                <strong>{effectiveEmail}</strong>
+                <strong>{email}</strong>
               </div>
             </div>
             <div className="t-contact-tile">
@@ -447,7 +336,7 @@ export function TplContact({
               </span>
               <div>
                 <small>Headquarters</small>
-                <strong>{effectiveAddress}</strong>
+                <strong>{address}</strong>
               </div>
             </div>
             <div className="t-contact-tile">
@@ -456,7 +345,7 @@ export function TplContact({
               </span>
               <div>
                 <small>Operating Hours</small>
-                <strong>{effectiveHours}</strong>
+                <strong>{hours}</strong>
               </div>
             </div>
           </div>
@@ -531,15 +420,12 @@ export function TplContact({
 export function TplFooter({ brand, blurb, cols, note, newsletterLabel = 'Get launch offers & product updates' }) {
   const [subbed, setSubbed] = useState(false)
   const [mail, setMail] = useState('')
-  const customizer = useTemplateCustomizer()
-  const effectiveBrand = customizer?.customData?.brand || brand
-  const effectiveBlurb = customizer?.customData?.tagline || blurb
 
   return (
     <footer className="t-footer">
       <div className="t-wrap t-footer__news">
         <div>
-          <strong>{effectiveBrand} Dispatch</strong>
+          <strong>{brand} Dispatch</strong>
           <small>{newsletterLabel}</small>
         </div>
         {subbed ? (
@@ -571,8 +457,8 @@ export function TplFooter({ brand, blurb, cols, note, newsletterLabel = 'Get lau
 
       <div className="t-wrap t-footer__grid">
         <div>
-          <Mark name={effectiveBrand} />
-          <p>{effectiveBlurb}</p>
+          <Mark name={brand} />
+          <p>{blurb}</p>
         </div>
         {cols.map((c) => (
           <div key={c.title}>

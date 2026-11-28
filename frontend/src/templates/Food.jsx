@@ -14,8 +14,7 @@ import {
   Utensils,
   X,
 } from 'lucide-react'
-import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials, TplHeroMedia } from './parts.jsx'
-import { useTemplateCustomizer } from './customizerContext.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
 
 const categories = ['North Indian', 'South Indian', 'Street Food', 'Desserts', 'Beverages']
 
@@ -347,8 +346,6 @@ const stats = [
 ]
 
 export default function Food() {
-  const customizer = useTemplateCustomizer()
-  const isEditing = customizer?.isEditMode
   const [activeCategory, setActiveCategory] = useState('North Indian')
   const [vegOnly, setVegOnly] = useState(false)
   const [tray, setTray] = useState({ 1: 1 })
@@ -401,39 +398,19 @@ export default function Food() {
 
       {/* Hero Section with Editorial Indian Food Background */}
       <section className="fo-hero t-hero-photo">
-        <TplHeroMedia defaultImage="/tpl-bg/food.jpg" />
+        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/food.jpg')" }} aria-hidden="true" />
         <div className="t-hero-scrim" aria-hidden="true" />
         <div className="t-aurora" aria-hidden="true" />
 
         <div className="t-wrap fo-hero__grid">
           <div className="fo-hero__copy">
-            <span className="t-eyebrow">
-              {customizer?.customData?.heroEyebrow || "India's Regional Cloud Kitchen Network"}
-            </span>
-            <h1
-              className={`t-h1 ${isEditing ? 't-editable' : ''}`}
-              contentEditable={isEditing}
-              suppressContentEditableWarning
-              onBlur={(e) =>
-                customizer?.updateField &&
-                customizer.updateField('heroTitle', e.currentTarget.innerText.trim())
-              }
-            >
-              {customizer?.customData?.heroTitle || (
-                <>Authentic regional flavours, delivered <em>piping hot</em>.</>
-              )}
+            <span className="t-eyebrow">India&apos;s Regional Cloud Kitchen Network</span>
+            <h1 className="t-h1">
+              Authentic regional flavours, delivered <em>piping hot</em>.
             </h1>
-            <p
-              className={`t-lead ${isEditing ? 't-editable' : ''}`}
-              contentEditable={isEditing}
-              suppressContentEditableWarning
-              onBlur={(e) =>
-                customizer?.updateField &&
-                customizer.updateField('heroLead', e.currentTarget.innerText.trim())
-              }
-            >
-              {customizer?.customData?.heroLead ||
-                'From 24-hour simmered Old Delhi Dal Makhani to Madurai Ghee Roast Dosas, SpiceRoute Kitchen crafts chef-led Indian meals fresh to order and dispatches them to your doorstep in under 28 minutes.'}
+            <p className="t-lead">
+              From 24-hour simmered Old Delhi Dal Makhani to Madurai Ghee Roast Dosas, SpiceRoute Kitchen crafts
+              chef-led Indian meals fresh to order and dispatches them to your doorstep in under 28 minutes.
             </p>
 
             <div className="fo-hero__actions">

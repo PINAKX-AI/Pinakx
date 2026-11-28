@@ -12,8 +12,7 @@ import {
   Truck,
   X,
 } from 'lucide-react'
-import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials, TplHeroMedia } from './parts.jsx'
-import { useTemplateCustomizer } from './customizerContext.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
 
 const capabilities = [
   {
@@ -68,8 +67,6 @@ const sectors = [
 ]
 
 export default function Manufacturing() {
-  const customizer = useTemplateCustomizer()
-  const isEditing = customizer?.isEditMode
   const [rfqOpen, setRfqOpen] = useState(false)
   const [rfqSent, setRfqSent] = useState(false)
   const [processType, setProcessType] = useState('5-Axis Precision CNC Machining')
@@ -114,38 +111,18 @@ export default function Manufacturing() {
 
       {/* Hero with Industrial Sparks & Precision Photography */}
       <section className="mf-hero t-hero-photo">
-        <TplHeroMedia defaultImage="/tpl-bg/manufacturing.jpg" />
+        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/manufacturing.jpg')" }} aria-hidden="true" />
         <div className="t-hero-scrim" aria-hidden="true" />
         <div className="t-aurora" aria-hidden="true" />
 
         <div className="t-wrap mf-hero__in">
-          <span className="t-eyebrow">
-            {customizer?.customData?.heroEyebrow || 'Precision Engineering · EV Components · Global Logistics'}
-          </span>
-          <h1
-            className={`t-h1 ${isEditing ? 't-editable' : ''}`}
-            contentEditable={isEditing}
-            suppressContentEditableWarning
-            onBlur={(e) =>
-              customizer?.updateField &&
-              customizer.updateField('heroTitle', e.currentTarget.innerText.trim())
-            }
-          >
-            {customizer?.customData?.heroTitle || (
-              <>Manufacturing &amp; distribution built for <em>heavy industry</em>.</>
-            )}
+          <span className="t-eyebrow">Precision Engineering · EV Components · Global Logistics</span>
+          <h1 className="t-h1">
+            Manufacturing &amp; distribution built for <em>heavy industry</em>.
           </h1>
-          <p
-            className={`t-lead ${isEditing ? 't-editable' : ''}`}
-            contentEditable={isEditing}
-            suppressContentEditableWarning
-            onBlur={(e) =>
-              customizer?.updateField &&
-              customizer.updateField('heroLead', e.currentTarget.innerText.trim())
-            }
-          >
-            {customizer?.customData?.heroLead ||
-              'Turnkey manufacturing for global OEMs. High-precision 5-axis CNC machining, high-volume injection molding, and end-to-end B2B supply chain distribution with zero-defect quality control.'}
+          <p className="t-lead">
+            Turnkey manufacturing for global OEMs. High-precision 5-axis CNC machining, high-volume injection molding,
+            and end-to-end B2B supply chain distribution with zero-defect quality control.
           </p>
 
           <div className="mf-hero__actions">

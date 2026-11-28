@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { getTemplate, themeVars } from '../data/templates.js'
-import { TemplateCustomizerProvider, useTemplateCustomizer } from './customizerContext.jsx'
 import Food from './Food.jsx'
 import Education from './Education.jsx'
 import SocialMedia from './SocialMedia.jsx'
@@ -31,26 +30,14 @@ export function TemplateView({ id, palette, mode }) {
   const tpl = getTemplate(id)
   const resolvedId = tpl?.id || id
   const Cmp = registry[resolvedId]
-  const existingCustomizer = useTemplateCustomizer()
   if (!Cmp) return null
   const stop = (e) => {
     if (e.target.closest('a[href^="#"]')) e.preventDefault()
   }
-
-  const content = (
+  return (
     <div className={`tpl tpl--${resolvedId}`} data-mode={mode} style={themeVars(palette, mode)} onClick={stop}>
       <Cmp />
     </div>
-  )
-
-  if (existingCustomizer && existingCustomizer.templateId === resolvedId) {
-    return content
-  }
-
-  return (
-    <TemplateCustomizerProvider templateId={resolvedId}>
-      {content}
-    </TemplateCustomizerProvider>
   )
 }
 

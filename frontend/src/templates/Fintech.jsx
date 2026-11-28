@@ -16,8 +16,7 @@ import {
   X,
   Zap,
 } from 'lucide-react'
-import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials, TplHeroMedia } from './parts.jsx'
-import { useTemplateCustomizer } from './customizerContext.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
 
 const productTabs = ['All', 'Payments', 'Credit & EMI', 'Wealth & Insurance']
 
@@ -133,8 +132,6 @@ const securityFeatures = [
 ]
 
 export default function Fintech() {
-  const customizer = useTemplateCustomizer()
-  const isEditing = customizer?.isEditMode
   const [activeTab, setActiveTab] = useState('All')
   const [modalOpen, setModalOpen] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -183,39 +180,19 @@ export default function Fintech() {
 
       {/* Hero Section with 3D Glass Card Artwork */}
       <section className="fn-hero t-hero-photo">
-        <TplHeroMedia defaultImage="/tpl-bg/fintech.jpg" />
+        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/fintech.jpg')" }} aria-hidden="true" />
         <div className="t-hero-scrim" aria-hidden="true" />
         <div className="t-aurora" aria-hidden="true" />
 
         <div className="t-wrap fn-hero__grid">
           <div className="fn-hero__in">
-            <span className="t-eyebrow">
-              {customizer?.customData?.heroEyebrow || 'UPI Payments · Instant Business Credit · Smart Wealth'}
-            </span>
-            <h1
-              className={`t-h1 ${isEditing ? 't-editable' : ''}`}
-              contentEditable={isEditing}
-              suppressContentEditableWarning
-              onBlur={(e) =>
-                customizer?.updateField &&
-                customizer.updateField('heroTitle', e.currentTarget.innerText.trim())
-              }
-            >
-              {customizer?.customData?.heroTitle || (
-                <>Modern digital payments &amp; lending built for <em>ambitious India</em>.</>
-              )}
+            <span className="t-eyebrow">UPI Payments · Instant Business Credit · Smart Wealth</span>
+            <h1 className="t-h1">
+              Modern digital payments &amp; lending built for <em>ambitious India</em>.
             </h1>
-            <p
-              className={`t-lead ${isEditing ? 't-editable' : ''}`}
-              contentEditable={isEditing}
-              suppressContentEditableWarning
-              onBlur={(e) =>
-                customizer?.updateField &&
-                customizer.updateField('heroLead', e.currentTarget.innerText.trim())
-              }
-            >
-              {customizer?.customData?.heroLead ||
-                'Accept zero-fee UPI payments, unlock instant collateral-free credit lines up to ₹50 Lakhs, and grow idle cash with SEBI-compliant treasury funds — all from one unified PayNova FinTech stack.'}
+            <p className="t-lead">
+              Accept zero-fee UPI payments, unlock instant collateral-free credit lines up to ₹50 Lakhs, and grow
+              idle cash with SEBI-compliant treasury funds — all from one unified PayNova FinTech stack.
             </p>
 
             <div className="fn-hero__actions">
