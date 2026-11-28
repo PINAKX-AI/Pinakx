@@ -12,7 +12,7 @@ import {
   Search,
   X,
 } from 'lucide-react'
-import { Head, TplFooter, TplNav } from './parts.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
 
 const programs = [
   {
@@ -116,18 +116,22 @@ export default function Education() {
         links={['Home', 'Programs', 'Admissions', 'Faculty', 'Placements', 'Contact']}
         cta="Apply for 2026"
         extra={
-          <button className="t-btn t-btn--outline t-btn--sm ed-nav-btn" onClick={() => handleInquire()}>
+          <button type="button" className="t-btn t-btn--o t-btn--sm ed-nav-btn" onClick={() => handleInquire()}>
             <Download size={14} /> Prospectus
           </button>
         }
       />
 
-      {/* Hero */}
-      <section className="ed-hero">
+      {/* Hero with Sunlit Smart Campus Photography */}
+      <section className="ed-hero t-hero-photo t-hero-photo--airy">
+        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/education.jpg')" }} aria-hidden="true" />
+        <div className="t-hero-scrim" aria-hidden="true" />
+        <div className="t-aurora" aria-hidden="true" />
+
         <div className="t-wrap ed-hero__in">
-          <span className="t-eyebrow">Pioneering Knowledge & Global Innovation</span>
+          <span className="t-eyebrow">Pioneering Knowledge &amp; Global Innovation</span>
           <h1 className="t-h1">
-            Empowering future leaders, thinkers & <em>innovators</em>.
+            Empowering future leaders, thinkers &amp; <em>innovators</em>.
           </h1>
           <p className="t-lead">
             Experience world-class higher education with research-led curricula, high-tech campus infrastructure, and
@@ -135,16 +139,16 @@ export default function Education() {
           </p>
 
           <div className="ed-hero__actions">
-            <button className="t-btn t-btn--p" onClick={() => handleInquire()}>
+            <button type="button" className="t-btn t-btn--p" onClick={() => handleInquire()}>
               Start Your Application <ArrowRight size={16} />
             </button>
-            <button className="t-btn t-btn--outline" onClick={() => handleInquire()}>
+            <button type="button" className="t-btn t-btn--o" onClick={() => handleInquire()}>
               Download Prospectus 2026
             </button>
           </div>
 
           {/* Quick Search */}
-          <div className="ed-search-bar">
+          <div className="ed-search-bar t-glass t-glow-border">
             <div className="ed-search-group">
               <label>Academic Level</label>
               <select defaultValue="Undergraduate">
@@ -344,6 +348,101 @@ export default function Education() {
           </div>
         </div>
       )}
+
+      <TplAbout
+        id="about"
+        eyebrow="Our Legacy"
+        title="Two Decades of Academic Excellence"
+        lead="Founded in 2004, EduSphere Academy has grown from a single-campus engineering institute to a multi-disciplinary university serving 8,000+ students across technology, management, sciences, and design disciplines — with a singular focus: producing industry-ready graduates."
+        image="/tpl-bg/education.jpg"
+        secondaryImage="/tpl-bg/edu_2.jpg"
+        badgeTitle="NAAC A++"
+        badgeSub="Highest Accreditation"
+        points={[
+          'Research partnerships with IIT Delhi, IISC Bengaluru, and Stanford University',
+          '42 patents filed by student-faculty teams in the last 3 years',
+          'Industry advisory board comprising CXOs from 25 Fortune 500 companies',
+          '₹25 Lakh seed grants available for student startups through our incubator',
+        ]}
+        metrics={[
+          ['8K+', 'Active Students'],
+          ['98.4%', 'Placement Rate'],
+          ['500+', 'Recruiters'],
+          ['40+', 'Countries'],
+        ]}
+        ctaLabel="Apply for 2026"
+      />
+
+      <TplTestimonials
+        eyebrow="Student Success Stories"
+        title="Voices from Our Alumni Community"
+        sub="Hear from graduates who turned their EduSphere education into real-world impact across technology, finance, and entrepreneurship."
+        items={[
+          {
+            name: 'Ananya Deshmukh',
+            role: 'Software Engineer at Google · B.Tech 2024',
+            tag: 'Placed at Google',
+            quote: 'EduSphere\'s AI & Robotics program gave me the depth I needed to crack Google\'s interview. The faculty pushed us to build, not just study. Best decision of my life.',
+          },
+          {
+            name: 'Vikram Patel',
+            role: 'Founder, HealthAI Startup · MBA 2023',
+            tag: 'Entrepreneur',
+            quote: 'The incubator at EduSphere is where HealthAI was born. Access to mentors, seed funding, and a co-founder through the program made it all possible.',
+          },
+          {
+            name: 'Riya Krishnamurthy',
+            role: 'Investment Analyst at Goldman Sachs · MBA FinTech 2024',
+            tag: 'Finance Track',
+            quote: 'The dual specialisation in Finance and Technology set me apart in every interview. Goldman was specifically interested in students from EduSphere\'s FinTech cohort.',
+          },
+          {
+            name: 'Sahil Mehrotra',
+            role: 'UX Lead at Flipkart · B.Des 2023',
+            tag: 'Design Alumni',
+            quote: 'The design studio culture here is unlike any other institution. Real client briefs, studio critiques, and a faculty that has actually worked at Zomato and Swiggy.',
+          },
+          {
+            name: 'Dr. Preethi Suresh',
+            role: 'Research Scientist at DRDO · M.Sc Biotech 2022',
+            tag: 'Research Scholar',
+            quote: 'Genomic sequencing access and CSIR-funded research projects made my M.Sc. thesis publication-worthy. EduSphere gives you lab hours that most institutions only talk about.',
+          },
+          {
+            name: 'Kabir Sharma',
+            role: 'Product Manager at Microsoft · B.Tech 2023',
+            tag: 'Industry Placed',
+            quote: 'The semester exchange at TU Munich opened doors I never imagined. EduSphere\'s global network is real — my placement offer came through a faculty referral.',
+          },
+        ]}
+      />
+
+      <TplFaq
+        eyebrow="Admissions FAQ"
+        title="Your Questions, Answered"
+        sub="Everything you need to know before applying for Academic Year 2026-27."
+        items={[
+          { q: 'What are the eligibility criteria for B.Tech admission?', a: 'Candidates must have passed 10+2 with Physics, Chemistry, and Mathematics with a minimum of 60% aggregate. Valid JEE Main score is accepted. Direct lateral entry for diploma holders into 2nd year is also available.' },
+          { q: 'Is hostel accommodation available for outstation students?', a: 'Yes. We have separate air-conditioned hostels for boys and girls with 24/7 security, biometric access, cafeteria, and high-speed internet. Hostel fee ranges from ₹80,000 – ₹1,20,000 per year depending on room type.' },
+          { q: 'What scholarships are available?', a: 'We offer merit scholarships of 25%, 50%, and 100% tuition fee waivers for top JEE/CAT/NEET scorers. Additionally, need-based scholarships and EduSphere Alumni Trust grants are available through a separate application.' },
+          { q: 'What is the placement process and when does it begin?', a: 'Placement preparation begins in the 2nd year with aptitude training, mock interviews, and resume building. Campus recruitment season runs from August to March, with top companies visiting between October and December.' },
+          { q: 'Can I pursue an MBA after B.Tech from EduSphere?', a: 'Yes! Our integrated B.Tech + MBA (5-year) programme is available. Alternatively, B.Tech graduates can directly apply to EduSphere MBA with a 20% tuition concession as alumni applicants.' },
+          { q: 'Are there part-time or online degree programmes?', a: 'We offer weekend hybrid Executive Diploma programmes for working professionals (1-year duration). Fully online degrees are not available currently, though blended learning options are under development.' },
+          { q: 'What is the application and counselling timeline?', a: 'Online applications open in January each year. Merit list announcement happens in June. Admission counselling and fee payment window runs July–August. For MBA, our own entrance test (ESMAT) is conducted in April.' },
+        ]}
+      />
+
+      <TplContact
+        eyebrow="Admissions Office"
+        title="Start Your EduSphere Journey"
+        sub="Talk to our admissions counsellors for programme guidance, scholarship eligibility checks, and campus visit bookings."
+        phone="+91 (800) 433-7673"
+        email="admissions@edusphere.edu.in"
+        address="EduSphere Academy, Knowledge Park, Sector 62, Noida, Uttar Pradesh 201309"
+        hours="Mon – Sat · 09:00 AM – 06:00 PM IST"
+        topics={['Programme Enquiry', 'Scholarship Application', 'Campus Visit', 'Industry Partnership']}
+        ctaLabel="Send Enquiry"
+      />
 
       <TplFooter
         brand="EduSphere Academy"

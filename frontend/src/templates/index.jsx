@@ -1,35 +1,41 @@
 import { useEffect, useRef, useState } from 'react'
-import { themeVars } from '../data/templates.js'
+import { getTemplate, themeVars } from '../data/templates.js'
+import Food from './Food.jsx'
+import Education from './Education.jsx'
+import SocialMedia from './SocialMedia.jsx'
 import Ecommerce from './Ecommerce.jsx'
+import Fintech from './Fintech.jsx'
 import Healthcare from './Healthcare.jsx'
 import RealEstate from './RealEstate.jsx'
-import Education from './Education.jsx'
+import Fitness from './Fitness.jsx'
+import Travel from './Travel.jsx'
 import Manufacturing from './Manufacturing.jsx'
 import './templates.css'
 
 const registry = {
+  food: Food,
+  education: Education,
+  social: SocialMedia,
   ecommerce: Ecommerce,
+  fintech: Fintech,
   healthcare: Healthcare,
   realestate: RealEstate,
-  education: Education,
+  fitness: Fitness,
+  travel: Travel,
   manufacturing: Manufacturing,
-  bazaar: Ecommerce,
-  foundry: RealEstate,
-  apex: Manufacturing,
-  nimbus: Education,
-  saffron: Healthcare,
-  studio: Ecommerce,
 }
 
 /** Renders a template with the chosen palette + mode. Links are inert inside previews. */
 export function TemplateView({ id, palette, mode }) {
-  const Cmp = registry[id]
+  const tpl = getTemplate(id)
+  const resolvedId = tpl?.id || id
+  const Cmp = registry[resolvedId]
   if (!Cmp) return null
   const stop = (e) => {
     if (e.target.closest('a[href^="#"]')) e.preventDefault()
   }
   return (
-    <div className={`tpl tpl--${id}`} style={themeVars(palette, mode)} onClick={stop}>
+    <div className={`tpl tpl--${resolvedId}`} data-mode={mode} style={themeVars(palette, mode)} onClick={stop}>
       <Cmp />
     </div>
   )

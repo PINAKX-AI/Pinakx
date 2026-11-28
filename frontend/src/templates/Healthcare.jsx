@@ -15,7 +15,7 @@ import {
   UserCheck,
   X,
 } from 'lucide-react'
-import { Head, TplFooter, TplNav } from './parts.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
 
 const departments = [
   {
@@ -137,14 +137,18 @@ export default function Healthcare() {
         links={['Home', 'Departments', 'Specialists', 'Health Packages', 'Contact']}
         cta="Book Appointment"
         extra={
-          <button className="t-btn t-btn--outline t-btn--sm hc-nav-hotline" onClick={() => handleBook()}>
+          <button type="button" className="t-btn t-btn--o t-btn--sm hc-nav-hotline" onClick={() => handleBook()}>
             <Calendar size={14} /> Schedule Visit
           </button>
         }
       />
 
-      {/* Hero Section */}
-      <section className="hc-hero">
+      {/* Hero Section with Modern Clinic Photography */}
+      <section className="hc-hero t-hero-photo t-hero-photo--airy">
+        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/healthcare.jpg')" }} aria-hidden="true" />
+        <div className="t-hero-scrim" aria-hidden="true" />
+        <div className="t-aurora" aria-hidden="true" />
+
         <div className="t-wrap hc-hero__grid">
           <div className="hc-hero__copy">
             <span className="t-eyebrow">Excellence in Compassionate Care</span>
@@ -152,15 +156,15 @@ export default function Healthcare() {
               World-class healthcare for you and <em>your family</em>.
             </h1>
             <p className="t-lead">
-              Consult India's top medical specialists with same-day appointments, state-of-the-art diagnostic labs, and
+              Consult India&apos;s top medical specialists with same-day appointments, state-of-the-art diagnostic labs, and
               24/7 dedicated trauma care.
             </p>
 
             <div className="hc-quick-actions">
-              <button className="t-btn t-btn--p" onClick={() => handleBook()}>
+              <button type="button" className="t-btn t-btn--p" onClick={() => handleBook()}>
                 Book In-Clinic Visit <ArrowRight size={16} />
               </button>
-              <button className="t-btn t-btn--outline" onClick={() => handleBook()}>
+              <button type="button" className="t-btn t-btn--o" onClick={() => handleBook()}>
                 Video Consultation
               </button>
             </div>
@@ -184,7 +188,7 @@ export default function Healthcare() {
           </div>
 
           {/* Quick Appointment Card */}
-          <div className="hc-hero__card">
+          <div className="hc-hero__card t-glass t-glow-border">
             <div className="hc-card-header">
               <span className="hc-badge">Instant Booking</span>
               <h3>Quick Appointment</h3>
@@ -396,6 +400,101 @@ export default function Healthcare() {
           </div>
         </div>
       )}
+
+      <TplAbout
+        id="about"
+        eyebrow="Our Legacy"
+        title="A Decade of Healing, Innovation & Trust"
+        lead="CarePulse Hospital was established in 2014 with a single mission: bring tertiary-level medical care accessible to every Indian family. With 500+ beds, 42 OTs, and 120 specialists across 18 departments, we are today among India's fastest-growing healthcare networks."
+        image="/tpl-bg/healthcare.jpg"
+        secondaryImage="/tpl-bg/healthcare.jpg"
+        badgeTitle="99.4%"
+        badgeSub="Recovery Satisfaction"
+        points={[
+          'NABH & JCI dual-accredited — the highest international hospital quality standards',
+          'Fully paperless digital health records with AI-assisted diagnostics since 2021',
+          '24/7 trauma and emergency centre with 8 ICU beds reserved exclusively for critical care',
+          'Cashless treatment with 40+ insurance TPA networks and Ayushman Bharat empanelled',
+        ]}
+        metrics={[
+          ['50K+', 'Patients Treated'],
+          ['120+', 'Specialists'],
+          ['18', 'Departments'],
+          ['24/7', 'Emergency Care'],
+        ]}
+        ctaLabel="Book Appointment"
+      />
+
+      <TplTestimonials
+        eyebrow="Patient Stories"
+        title="Recovery Stories That Inspire"
+        sub="From complex cardiac surgeries to routine wellness checkups — thousands of patients trust CarePulse for compassionate, world-class medical care."
+        items={[
+          {
+            name: 'Ramesh Kulkarni',
+            role: 'Cardiac Patient · Mumbai',
+            tag: 'Heart Surgery',
+            quote: 'Dr. Mehta performed my triple bypass when everyone else gave up hope. The ICU team at CarePulse is extraordinary. I am back playing cricket at 58 years old.',
+          },
+          {
+            name: 'Sunita Verma',
+            role: 'Patient & Mother · Pune',
+            tag: 'Pediatric Care',
+            quote: 'My son had a complex neonatal condition. The NICU team at CarePulse was available 24/7, explained everything clearly, and gave us our miracle. Forever grateful.',
+          },
+          {
+            name: 'Arun Nambiar',
+            role: 'Orthopaedic Patient · Kochi',
+            tag: 'Robotic Surgery',
+            quote: 'Dr. Iyer\'s robotic knee replacement surgery was flawless. I was walking within 48 hours and discharged in 4 days. The physiotherapy team was world-class.',
+          },
+          {
+            name: 'Meera Sharma',
+            role: 'Cancer Survivor · Delhi',
+            tag: 'Oncology',
+            quote: 'The oncology team at CarePulse caught my Stage 2 breast cancer in a routine checkup package. Early detection saved my life. I cannot thank them enough.',
+          },
+          {
+            name: 'Suresh Patel',
+            role: 'Diabetes Management Patient · Ahmedabad',
+            tag: 'Chronic Care',
+            quote: 'The diabetic care programme has helped me reduce my HbA1c from 9.2 to 6.4 in 8 months. The team is highly professional and genuinely invested in my health.',
+          },
+          {
+            name: 'Priya Krishnan',
+            role: 'Neurology Patient · Chennai',
+            tag: 'Neurology',
+            quote: 'Dr. Sharma diagnosed my MS condition when 3 previous hospitals missed it. The specialised neurology team at CarePulse is truly on a different level.',
+          },
+        ]}
+      />
+
+      <TplFaq
+        eyebrow="Patient Support"
+        title="Common Questions Answered"
+        sub="Everything you need to know about appointments, insurance, and our services at CarePulse."
+        items={[
+          { q: 'How do I book an appointment with a specialist?', a: 'You can book online through our website, call our helpline at +91 (800) 456-7890, or walk in directly. For urgent cases, our emergency desk is available 24/7 and triage is done within 10 minutes of arrival.' },
+          { q: 'Does CarePulse accept cashless insurance?', a: 'Yes. We are empanelled with 40+ insurance TPA networks including Star Health, New India, ICICI Lombard, and Medi-Assist. Ayushman Bharat (PMJAY) is also accepted for eligible patients.' },
+          { q: 'What specialties offer video consultation?', a: 'Video consultations are available for Internal Medicine, Dermatology, Psychiatry, Dietetics, Paediatrics (non-emergency), and follow-up consultations for existing CarePulse patients.' },
+          { q: 'What is included in the preventive health checkup packages?', a: 'Our packages range from ₹1,499 (Basic 35-test panel) to ₹9,999 (Executive full-body including 3T MRI, cardiac stress test, and oncology markers). All packages include a physician consultation to interpret results.' },
+          { q: 'How quickly are diagnostic reports available?', a: 'Most routine blood and urine reports are available within 4–6 hours. Radiology reports (X-ray, MRI, CT) are ready in 2–24 hours depending on complexity. Genetic and specialised histopathology reports take 5–7 working days.' },
+          { q: 'Is 24-hour pharmacy available on-site?', a: 'Yes. Our 24/7 in-house pharmacy stocks over 10,000 formulations. Emergency prescriptions by CarePulse doctors are dispensed immediately. We also offer doorstep delivery in Mumbai and Pune within 60 minutes.' },
+          { q: 'How do I access my health records?', a: 'All CarePulse patients get access to our MyCare digital health portal. Lab reports, discharge summaries, prescriptions, and imaging are available on the app within 2 hours of test completion.' },
+        ]}
+      />
+
+      <TplContact
+        eyebrow="Reach CarePulse"
+        title="We Are Here to Help"
+        sub="For appointment bookings, insurance pre-authorization, second opinions, or general medical queries — our team is available 7 days a week."
+        phone="+91 (800) 456-7890"
+        email="care@carepulse.in"
+        address="CarePulse Hospital & Research Centre, Hiranandani Gardens, Powai, Mumbai 400076"
+        hours="Mon – Sun · 24 hours · 7 days (Emergency always open)"
+        topics={['Book Appointment', 'Insurance Query', 'Second Opinion', 'Corporate Wellness']}
+        ctaLabel="Send Message"
+      />
 
       <TplFooter
         brand="CarePulse Health"

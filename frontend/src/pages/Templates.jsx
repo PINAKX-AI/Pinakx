@@ -1,20 +1,21 @@
 import { useState } from 'react'
 import { useViewTransitionState } from 'react-router-dom'
 import { Link } from '../components/Link.jsx'
-import { ArrowRight, Eye, MousePointerClick, Palette, Rocket } from 'lucide-react'
+import { ArrowRight, Eye, Moon, MousePointerClick, Palette, Rocket, Sun } from 'lucide-react'
 import { CtaBand, PageHero, Reveal } from '../components/ui.jsx'
 import TemplateThumb from '../components/TemplateThumb.jsx'
 import { palettes, templateCategories, templates } from '../data/templates.js'
 
 const steps = [
-  { icon: MousePointerClick, title: 'Choose a template', text: 'Browse live, fully interactive designs.' },
-  { icon: Palette, title: 'Pick your colours', text: 'Switch palettes and light/dark in one click.' },
-  { icon: Rocket, title: 'We deliver', text: 'We add your content and brand, then go live.' },
+  { icon: MousePointerClick, title: 'Pick your category', text: '10 ready-to-launch designs for trending startups.' },
+  { icon: Palette, title: 'Customise colours', text: 'Switch palettes and light/dark mode in one click.' },
+  { icon: Rocket, title: 'We launch for you', text: 'We plug in your brand, copy & photos and go live.' },
 ]
 
 function TemplateCard({ t }) {
   const [palette, setPalette] = useState(t.palette)
-  const qs = `palette=${palette}&mode=${t.mode}`
+  const [mode, setMode] = useState(t.mode)
+  const qs = `palette=${palette}&mode=${mode}`
   const transitioning = useViewTransitionState(`/templates/${t.id}`)
   return (
     <article className="tcard">
@@ -24,7 +25,7 @@ function TemplateCard({ t }) {
         aria-label={`Preview ${t.name}`}
         style={transitioning ? { viewTransitionName: 'tpl-shot' } : undefined}
       >
-        <TemplateThumb id={t.id} palette={palette} mode={t.mode} />
+        <TemplateThumb id={t.id} palette={palette} mode={mode} />
         <span className="tcard__hover">
           <Eye size={16} /> Live preview
         </span>
@@ -38,19 +39,41 @@ function TemplateCard({ t }) {
           <span className="tcard__cat">{t.category}</span>
         </div>
         <p>{t.desc}</p>
-        <div className="swatches" role="radiogroup" aria-label={`${t.name} colours`}>
-          {palettes.map((p) => (
+        <div className="tcard__palette-row">
+          <div className="swatches" role="radiogroup" aria-label={`${t.name} colours`}>
+            {palettes.map((p) => (
+              <button
+                key={p.id}
+                role="radio"
+                aria-checked={palette === p.id}
+                aria-label={p.name}
+                title={p.name}
+                className={palette === p.id ? 'on' : ''}
+                style={{ '--c1': p.p, '--c2': p.p2 }}
+                onClick={() => setPalette(p.id)}
+              />
+            ))}
+          </div>
+          <div className="seg seg--xs" role="group" aria-label={`${t.name} theme mode`}>
             <button
-              key={p.id}
-              role="radio"
-              aria-checked={palette === p.id}
-              aria-label={p.name}
-              title={p.name}
-              className={palette === p.id ? 'on' : ''}
-              style={{ '--c1': p.p, '--c2': p.p2 }}
-              onClick={() => setPalette(p.id)}
-            />
-          ))}
+              type="button"
+              className={mode === 'light' ? 'on' : ''}
+              onClick={() => setMode('light')}
+              aria-label="Light mode"
+              title="Light mode"
+            >
+              <Sun size={13} />
+            </button>
+            <button
+              type="button"
+              className={mode === 'dark' ? 'on' : ''}
+              onClick={() => setMode('dark')}
+              aria-label="Dark mode"
+              title="Dark mode"
+            >
+              <Moon size={13} />
+            </button>
+          </div>
         </div>
         <div className="tcard__actions">
           <Link to={`/templates/${t.id}?${qs}`} className="btn btn--outline btn--sm">
@@ -73,15 +96,15 @@ export default function Templates() {
     <>
       <PageHero
         row
-        eyebrow="Website templates"
+        eyebrow="Website templates · Top 10 Indian Startup Categories"
         title={
           <>
-            Pick a template. Choose your colours. <em>We deliver.</em>
+            Pick your industry. Choose your colours. <em>We launch it.</em>
           </>
         }
-        sub="Professionally designed, fully responsive websites. Preview them live, match them to your brand colours, and we will customise and launch yours."
+        sub="Purpose-built, high-conversion websites for India's top trending startup sectors — Food, Education, Social Media, E-Commerce, FinTech, Healthcare, Real Estate, Fitness, Travel & Manufacturing."
       >
-        <div className="chips" role="tablist" aria-label="Filter templates">
+        <div className="chips" role="tablist" aria-label="Filter templates by business category">
           {templateCategories.map((c) => (
             <button
               key={c}

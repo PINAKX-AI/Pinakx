@@ -1,4 +1,5 @@
 import { posts, projects } from './data/site.js'
+import { getTemplate } from './data/templates.js'
 
 /** Canonical origin for absolute URLs (canonical link, Open Graph, sitemap). Override with VITE_SITE_URL. */
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://pinakxai.com').replace(/\/$/, '')
@@ -84,8 +85,12 @@ export function metaFor(pathname) {
       }
     }
   }
-  if (!entry && section === 'templates')
-    entry = { title: 'Template preview', description: pages['/templates'].description }
+  if (!entry && section === 'templates') {
+    const tpl = getTemplate(id)
+    entry = tpl
+      ? { title: `${tpl.name} template`, description: tpl.desc }
+      : { title: 'Template preview', description: pages['/templates'].description }
+  }
   const known = !!entry
   if (!entry) entry = { title: 'Page not found', description: pages['/'].description }
 

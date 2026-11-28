@@ -9,7 +9,7 @@ import { clients, homeFaqs, process, projects, proofPoints, services, stats, tes
 import { templates } from '../data/templates.js'
 
 const featured = ['streameverly', 'bharat', 'helpglow'].map((id) => projects.find((p) => p.id === id))
-const teaser = ['ecommerce', 'healthcare', 'realestate'].map((id) => templates.find((t) => t.id === id))
+const teaser = ['food', 'education', 'social'].map((id) => templates.find((t) => t.id === id))
 
 export default function Home() {
   return (

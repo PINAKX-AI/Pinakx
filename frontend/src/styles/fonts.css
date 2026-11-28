@@ -68,7 +68,7 @@
     U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* ---- Playfair Display (used by the Apex + Saffron templates only; fetched on demand) --- */
+/* ---- Playfair Display (used by editorial templates such as Food, Real Estate & Travel; fetched on demand) --- */
 @font-face {
   font-family: 'Playfair Display';
   font-style: normal;

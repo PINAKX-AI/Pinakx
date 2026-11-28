@@ -13,7 +13,7 @@ import {
   Trees,
   X,
 } from 'lucide-react'
-import { Head, TplFooter, TplNav } from './parts.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
 
 const properties = [
   {
@@ -130,14 +130,18 @@ export default function RealEstate() {
         links={['Home', 'Properties', 'Developments', 'Amenities', 'Virtual Tour', 'Contact']}
         cta="Schedule Site Visit"
         extra={
-          <button className="t-btn t-btn--outline t-btn--sm re-nav-btn" onClick={() => handleVisit()}>
+          <button type="button" className="t-btn t-btn--o t-btn--sm re-nav-btn" onClick={() => handleVisit()}>
             <CalendarCheck size={14} /> Book Visit
           </button>
         }
       />
 
-      {/* Hero */}
-      <section className="re-hero">
+      {/* Architectural Twilight Hero */}
+      <section className="re-hero t-hero-photo">
+        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/realestate.jpg')" }} aria-hidden="true" />
+        <div className="t-hero-scrim" aria-hidden="true" />
+        <div className="t-aurora" aria-hidden="true" />
+
         <div className="t-wrap re-hero__in">
           <span className="t-eyebrow">Luxury Residences · Commercial Towers · Private Villas</span>
           <h1 className="t-h1">
@@ -145,11 +149,11 @@ export default function RealEstate() {
           </h1>
           <p className="t-lead">
             Discover landmark luxury homes, Grade-A commercial tech parks, and private hill-country estates across
-            India's most coveted destinations.
+            India&apos;s most coveted destinations.
           </p>
 
           {/* Quick Property Search */}
-          <form className="re-search-bar" onSubmit={(e) => { e.preventDefault(); handleVisit(); }}>
+          <form className="re-search-bar t-glass t-glow-border" onSubmit={(e) => { e.preventDefault(); handleVisit(); }}>
             <label>
               <Home size={16} />
               <select defaultValue="Residential">
@@ -335,6 +339,101 @@ export default function RealEstate() {
           </div>
         </div>
       )}
+
+      <TplAbout
+        id="about"
+        eyebrow="Our Legacy"
+        title="Two Decades of Building Landmark Destinations"
+        lead="Skyline Estates was founded in 2003 by a team of civil engineers and urban planners who believed that great architecture should not be a luxury — it should be the standard. From our first 48-unit Thane residential project to today's 3.2 million sq.ft. annual delivery pipeline, our commitment to quality and RERA transparency remains unchanged."
+        image="/tpl-bg/realestate.jpg"
+        secondaryImage="/tpl-bg/re_2.jpg"
+        badgeTitle="₹8,400 Cr+"
+        badgeSub="Projects Delivered"
+        points={[
+          'Every project 100% RERA registered — compliance certificates published on project pages',
+          'ISO 9001 certified construction quality management with third-party structural audits',
+          'Green building commitment: 60% of portfolio holds IGBC Gold or LEED Platinum certification',
+          'Zero-delay delivery record: 94% of projects handed over on or before committed date',
+        ]}
+        metrics={[
+          ['18K+', 'Happy Families'],
+          ['24', 'Projects Delivered'],
+          ['94%', 'On-Time Delivery'],
+          ['100%', 'RERA Compliant'],
+        ]}
+        ctaLabel="Schedule Site Visit"
+      />
+
+      <TplTestimonials
+        eyebrow="Homeowner Stories"
+        title="Families Who Found Their Dream Home"
+        sub="From first-time homebuyers to seasoned investors — thousands of families have trusted Skyline Estates with their most important purchase."
+        items={[
+          {
+            name: 'Vikram & Deepa Malhotra',
+            role: 'Homeowners · Skyline Bayview, Worli',
+            tag: 'Luxury Residential',
+            quote: 'The 38th floor sea-facing view from our apartment takes our breath away every single morning. Skyline\'s attention to detail — from marble lobbies to smart home automation — is impeccable.',
+          },
+          {
+            name: 'Arun Kumar',
+            role: 'Real Estate Investor · Delhi & Mumbai',
+            tag: 'Portfolio Investor',
+            quote: 'I have invested in 4 Skyline projects over 8 years. Every single one was delivered on time, construction quality is top-notch, and capital appreciation has averaged 14% annually. Zero concerns.',
+          },
+          {
+            name: 'Priya Joshi',
+            role: 'First-Time Homebuyer · Navi Mumbai',
+            tag: 'First Home',
+            quote: 'As a first-time buyer, the Skyline team guided me through every step — home loan tie-ups, RERA documentation, interior selection. I never felt lost. Got the keys exactly on the promised date!',
+          },
+          {
+            name: 'TechNova Solutions',
+            role: 'Corporate Office Tenant · BKC Tech Park',
+            tag: 'Commercial Space',
+            quote: 'CyberOne Tech Park has the best Grade-A office infrastructure in Mumbai BKC. LEED Platinum building, superb property management, and location that our talent loves. Absolutely recommend.',
+          },
+          {
+            name: 'Suresh & Kamla Iyer',
+            role: 'Retired Couple · Palm Estate, Lonavala',
+            tag: 'Villa Community',
+            quote: 'Our Palm Estate villa is our retirement dream realised. The gated community, club house facilities, and the fact that the entire project was handed over 2 months early — Skyline truly delivers.',
+          },
+          {
+            name: 'Rohit Chaudhary',
+            role: 'NRI Investor · London / Pune',
+            tag: 'NRI Investment',
+            quote: 'Managing a property purchase from London sounds daunting. Skyline\'s NRI desk handled everything — documentation, power of attorney, registration, and even interior fit-out. Absolutely seamless experience.',
+          },
+        ]}
+      />
+
+      <TplFaq
+        eyebrow="Buyer FAQs"
+        title="Common Questions Before You Invest"
+        sub="Everything you need to know about RERA compliance, home loans, booking process, and property possession."
+        items={[
+          { q: 'Are all Skyline projects RERA registered?', a: 'Yes. 100% of our projects under construction are registered with the respective state RERA authorities. RERA registration numbers, approved plans, and quarterly construction progress reports are publicly available on each project page and the MahaRERA/UP-RERA portals.' },
+          { q: 'What home loan banks and NBFCs do you work with?', a: 'We have approved project tie-ups with SBI, HDFC Bank, ICICI Bank, Axis Bank, PNB Housing Finance, and LIC Housing Finance. Our on-site loan desk facilitates pre-approved loans in 48 hours for eligible buyers. We also assist with NRI home loans.' },
+          { q: 'What are the payment plan options?', a: 'We offer three plans: (1) Construction-linked plan aligned to project milestones. (2) Down Payment Plan (20% upfront, balance on possession) with a 3–5% discount. (3) Flexi Plan for under-construction projects via home loan EMIs. Subvention plans for select projects allow EMI to begin post-possession.' },
+          { q: 'How is possession quality ensured?', a: 'Every unit undergoes a 48-point pre-handover quality checklist, structural engineering sign-off, and an independent snagging inspection. Buyers are given a 90-day defect liability period after possession during which all reported issues are rectified at no cost.' },
+          { q: 'Can I do a virtual or physical site visit before booking?', a: 'Yes. Physical site visits are available 7 days a week (10 AM – 6 PM). Virtual 3D walkthroughs and drone site videos are available on each project page. For NRI and outstation buyers, our team conducts personalised video-call site tours with live Q&A.' },
+          { q: 'What amenities are typically included?', a: 'Our residential towers include Olympic-size pools, fully equipped gymnasium, co-working spaces, landscaped sky decks, children\'s play zones, smart EV charging bays, and 24/7 security with facial recognition access. Amenities vary by project — full list is available on each project page.' },
+          { q: 'What are the annual maintenance charges?', a: 'Maintenance is managed by a Residents\' Welfare Association (RWA) post-possession. Typical charges range from ₹3–8/sq.ft./month depending on project amenities. The first 12 months of maintenance are covered by Skyline Estates at no charge to the buyer.' },
+        ]}
+      />
+
+      <TplContact
+        eyebrow="Invest with Skyline"
+        title="Find Your Perfect Property"
+        sub="Speak with our property advisors for site visit bookings, pricing, home loan assistance, and NRI investment guidance."
+        phone="+91 (800) 759-5463"
+        email="invest@skylineestates.in"
+        address="Skyline Estates Corporate Office, 22nd Floor, One BKC, Bandra Kurla Complex, Mumbai 400051"
+        hours="Mon – Sun · 10:00 AM – 07:00 PM IST"
+        topics={['Schedule Site Visit', 'Price & Payment Plan', 'NRI Investment', 'Commercial Enquiry']}
+        ctaLabel="Book Site Visit"
+      />
 
       <TplFooter
         brand="Skyline Estates"

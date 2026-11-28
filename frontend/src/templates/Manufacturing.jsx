@@ -12,7 +12,7 @@ import {
   Truck,
   X,
 } from 'lucide-react'
-import { Head, TplFooter, TplNav } from './parts.jsx'
+import { Head, TplAbout, TplContact, TplFaq, TplFooter, TplNav, TplTestimonials } from './parts.jsx'
 
 const capabilities = [
   {
@@ -103,18 +103,22 @@ export default function Manufacturing() {
         links={['Home', 'Capabilities', 'Sectors', 'Quality Standards', 'Supply Chain', 'Contact']}
         cta="Request an RFQ"
         extra={
-          <button className="t-btn t-btn--outline t-btn--sm mf-nav-btn" onClick={() => handleRfq()}>
+          <button type="button" className="t-btn t-btn--o t-btn--sm mf-nav-btn" onClick={() => handleRfq()}>
             <FileText size={14} /> Request Quote
           </button>
         }
       />
 
-      {/* Hero */}
-      <section className="mf-hero">
+      {/* Hero with Industrial Sparks & Precision Photography */}
+      <section className="mf-hero t-hero-photo">
+        <div className="t-hero-media" style={{ backgroundImage: "url('/tpl-bg/manufacturing.jpg')" }} aria-hidden="true" />
+        <div className="t-hero-scrim" aria-hidden="true" />
+        <div className="t-aurora" aria-hidden="true" />
+
         <div className="t-wrap mf-hero__in">
-          <span className="t-eyebrow">Precision Engineering · Scaled Manufacturing · Global Logistics</span>
+          <span className="t-eyebrow">Precision Engineering · EV Components · Global Logistics</span>
           <h1 className="t-h1">
-            Manufacturing & distribution built for <em>heavy industry</em>.
+            Manufacturing &amp; distribution built for <em>heavy industry</em>.
           </h1>
           <p className="t-lead">
             Turnkey manufacturing for global OEMs. High-precision 5-axis CNC machining, high-volume injection molding,
@@ -122,16 +126,16 @@ export default function Manufacturing() {
           </p>
 
           <div className="mf-hero__actions">
-            <button className="t-btn t-btn--p" onClick={() => handleRfq()}>
+            <button type="button" className="t-btn t-btn--p" onClick={() => handleRfq()}>
               Request Instant RFQ <ArrowRight size={16} />
             </button>
-            <button className="t-btn t-btn--outline" onClick={() => handleRfq()}>
+            <button type="button" className="t-btn t-btn--o" onClick={() => handleRfq()}>
               Download Technical Capabilities PDF
             </button>
           </div>
 
           {/* Quick RFQ Bar */}
-          <div className="mf-rfq-bar">
+          <div className="mf-rfq-bar t-glass t-glow-border">
             <div className="mf-rfq-group">
               <label>Select Process</label>
               <select value={processType} onChange={(e) => setProcessType(e.target.value)}>
@@ -299,6 +303,100 @@ export default function Manufacturing() {
           </div>
         </div>
       )}
+
+      <TplAbout
+        id="about"
+        eyebrow="30 Years of Industrial Excellence"
+        title="Precision Engineering That Powers Global Supply Chains"
+        lead="IndusFlow Industrial Technologies was established in 1994 in Pune's industrial heartland. What began as a 12-machine CNC job shop has grown into a 2.4-lakh sq.ft. multi-process manufacturing campus, supplying precision components to Tier-1 automotive, aerospace, and EV manufacturers across 18 countries."
+        image="/tpl-bg/manufacturing.jpg"
+        secondaryImage="/tpl-bg/mfg_2.jpg"
+        badgeTitle="30 Years"
+        badgeSub="of Manufacturing Excellence"
+        points={[
+          'ISO 9001:2015, IATF 16949, and AS9100D certifications for automotive, aerospace, and defence supply',
+          '100% CMM-verified dimensional inspection on all critical tolerance components',
+          'Industry 4.0 shopfloor with real-time OEE dashboards, IoT-linked CNC monitoring, and ERP-integrated QC',
+          'Green manufacturing: 60% renewable energy usage, ISO 14001 environmental management certified',
+        ]}
+        metrics={[
+          ['2.4L sqft', 'Manufacturing Campus'],
+          ['320+', 'Skilled Engineers'],
+          ['18', 'Export Countries'],
+          ['99.8%', 'On-Time Delivery'],
+        ]}
+        ctaLabel="Request Factory Tour"
+      />
+
+      <TplTestimonials
+        eyebrow="OEM Partnerships"
+        title="Trusted by World-Class Manufacturers"
+        sub="From Indian auto OEMs to European aerospace primes — here is what our long-term manufacturing partners say about IndusFlow."
+        items={[
+          {
+            name: 'Suresh Nair',
+            role: 'VP Procurement · Tata Motors Passenger Vehicles',
+            tag: 'Automotive OEM',
+            quote: 'IndusFlow supplies 140+ sheet metal components for our EV platform. Zero PPM rejections in the last 18 months. Their EDI integration with our ERP means zero manual PO handling. Exceptional supplier.',
+          },
+          {
+            name: 'Prakash Mehta',
+            role: 'Supply Chain Director · Mahindra Electric',
+            tag: 'EV Supply Chain',
+            quote: 'The battery tray die castings from IndusFlow meet our strictest dimensional tolerances. Their X-ray porosity testing and 100% CMM verification gives our quality team complete confidence.',
+          },
+          {
+            name: 'Klaus Weber',
+            role: 'Purchasing Manager · Bosch Automotive (India)',
+            tag: 'Tier-1 Supplier',
+            quote: 'We have been sourcing precision CNC components from IndusFlow for 7 years. IATF compliance, delivery accuracy, and their responsiveness during design change cycles is best-in-class.',
+          },
+          {
+            name: 'Anjali Singh',
+            role: 'Head of Manufacturing · SunPower Energy Systems',
+            tag: 'Solar Energy',
+            quote: 'IndusFlow\'s aluminium die casting expertise was critical for our grid-scale solar inverter housings. Lead times are half what competitors quoted, and quality is consistently better than spec.',
+          },
+          {
+            name: 'Rajan Chaudhary',
+            role: 'CEO · MedTech Innovations Pvt Ltd',
+            tag: 'Medical Devices',
+            quote: 'Medical-grade precision for surgical instrument components is uncompromising. IndusFlow\'s cleanroom capabilities and ISO 13485 awareness helped us achieve FDA 510(k) clearance on schedule.',
+          },
+          {
+            name: 'Vikram Malhotra',
+            role: 'Head of Procurement · HAL (Aerospace Division)',
+            tag: 'Aerospace',
+            quote: 'AS9100D certification and their titanium and Inconel CNC capabilities are rare in India. IndusFlow has become an indispensable partner for our indigenous aircraft component programme.',
+          },
+        ]}
+      />
+
+      <TplFaq
+        eyebrow="RFQ & Partnership"
+        title="Before You Send Your RFQ"
+        sub="Common questions about our manufacturing capabilities, certifications, lead times, and supplier qualification process."
+        items={[
+          { q: 'What is the minimum batch size for a production order?', a: 'Minimum order quantities vary by process: CNC machining (50 pcs), injection molding (500 pcs for tooled parts), die casting (200 pcs), and laser cutting (10 pcs for prototypes). We accommodate smaller batches for prototype and NPI (New Product Introduction) phases at a tooling surcharge.' },
+          { q: 'What certifications does IndusFlow hold?', a: 'We are certified to ISO 9001:2015, IATF 16949:2016 (automotive), AS9100D (aerospace & defence), ISO 14001:2015 (environment), and ISO 45001:2018 (occupational health). PED Directive compliance documentation is available for pressure vessel components.' },
+          { q: 'What is the typical lead time from RFQ to first article delivery?', a: 'RFQ → Quotation: 24–48 hours. Quotation → PO → DFM review: 3–5 days. Prototype/First Article: 2–4 weeks depending on complexity. Production tooling (molds, dies): 6–10 weeks. Production delivery: 2–4 weeks from approved first article, depending on volume.' },
+          { q: 'Can IndusFlow work with customer-supplied CAD files or reverse engineering?', a: 'Yes. We accept STEP, IGES, SolidWorks, CATIA, NX, and native DXF/DWG formats. For reverse engineering, our FARO laser scanning delivers sub-50-micron point clouds converted to production-ready CAD. 3D GD&T interpretation and DFM reports are provided at no charge.' },
+          { q: 'What materials does IndusFlow process?', a: 'CNC: Titanium (Grade 5), Inconel 625/718, SS316L, Al 7075, Al 6061, Copper, Brass. Die Casting: ADC12, A380, AlSi10Mg. Injection Molding: PEEK, PPS, PA66-GF30, ABS, PC, PP. Sheet Metal: MS, SS304, Galvanised, HR/CR steel up to S690 QL.' },
+          { q: 'How does IndusFlow handle export documentation for international clients?', a: 'Our export desk manages HS code classification, packing list and commercial invoice preparation, Certificate of Origin (Form-A/SAPTA), DGFT import-export documentation, and sea/air freight forwarding coordination. We export to USA, Germany, Japan, UK, UAE, and 12 other countries.' },
+        ]}
+      />
+
+      <TplContact
+        eyebrow="Engineering Desk"
+        title="Send Us Your RFQ or Enquiry"
+        sub="Our applications engineers review every RFQ within 24 hours. Upload your CAD or describe your requirement — we respond with a detailed quotation and DFM feedback."
+        phone="+91 (20) 6600-5500"
+        email="rfq@indusflow.in"
+        address="IndusFlow Industrial Technologies, Plot D-14, Chakan MIDC Phase II, Pune, Maharashtra 410501"
+        hours="Mon – Sat · 08:00 AM – 07:00 PM IST · Emergency: 24/7"
+        topics={['Submit RFQ', 'Factory Audit / Visit', 'Supplier Qualification', 'Technical Partnership']}
+        ctaLabel="Submit RFQ"
+      />
 
       <TplFooter
         brand="IndusFlow Industrial"
